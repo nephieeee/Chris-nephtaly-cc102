@@ -1,38 +1,98 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
-<CodeBlocks_project_file>
-	<FileVersion major="1" minor="6" />
-	<Project>
-		<Option title="Chris Neph requirements" />
-		<Option pch_mode="2" />
-		<Option compiler="gcc" />
-		<Build>
-			<Target title="Debug">
-				<Option output="bin/Debug/Chris Neph requirements" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Debug/" />
-				<Option type="1" />
-				<Option compiler="gcc" />
-				<Compiler>
-					<Add option="-g" />
-				</Compiler>
-			</Target>
-			<Target title="Release">
-				<Option output="bin/Release/Chris Neph requirements" prefix_auto="1" extension_auto="1" />
-				<Option object_output="obj/Release/" />
-				<Option type="1" />
-				<Option compiler="gcc" />
-				<Compiler>
-					<Add option="-O2" />
-				</Compiler>
-				<Linker>
-					<Add option="-s" />
-				</Linker>
-			</Target>
-		</Build>
-		<Compiler>
-			<Add option="-Wall" />
-			<Add option="-fexceptions" />
-		</Compiler>
-		<Unit filename="main.cpp" />
-		<Extensions />
-	</Project>
-</CodeBlocks_project_file>
+#include <iostream>
+
+using namespace std;
+
+int main() {
+
+    string food, workout;
+    int choice;
+    int foodCalories = 0;
+    int burnedCalories = 0;
+    int workoutMinutes = 0;
+    int foodCount = 0;
+    int workoutCount = 0;
+
+    do {
+        cout << "   FITNESS AND NUTRITION TRACKER\n";
+
+        cout << "1. Log Food Intake\n";
+        cout << "2. Log Workout\n";
+        cout << "3. View Daily Summary\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+
+        case 1:
+            cout << "\nEnter food name        : ";
+            cin.ignore();
+            getline(cin, food);
+
+            int calories;
+            cout << "Enter calories consumed: ";
+            cin >> calories;
+
+            if (calories > 0) {
+                foodCalories += calories;
+                foodCount++;
+                cout << "Food successfully recorded!\n";
+            } else {
+                cout << "Invalid calorie amount!\n";
+            }
+            break;
+
+        case 2:
+            cout << "\nEnter workout name              : ";
+            cin.ignore();
+            getline(cin, workout);
+
+            int minutes, burned;
+            cout << "Enter workout duration (minutes): ";
+            cin >> minutes;
+
+            cout << "Enter estimated calories burned : ";
+            cin >> burned;
+
+            if (minutes > 0 && burned >= 0) {
+                workoutMinutes += minutes;
+                burnedCalories += burned;
+                workoutCount++;
+                cout << "Workout successfully recorded!\n";
+            } else {
+                cout << "Invalid workout information!\n";
+            }
+            break;
+
+        case 3:
+            cout << "\n           DAILY SUMMARY           \n";
+            cout << "Food entries           : " << foodCount << endl;
+            cout << "Workout entries        : " << workoutCount << endl;
+
+            cout << "Total Calories Consumed: "
+                 << foodCalories << " kcal\n";
+
+            cout << "Total Calories Burned  : "
+                 << burnedCalories << " kcal\n";
+
+            cout << "Total Workout Duration : "
+                 << workoutMinutes << " minutes\n";
+
+            cout << "Net Calorie Balance    : "
+                 << foodCalories - burnedCalories
+                 << " kcal\n";
+
+            break;
+
+        case 4:
+            cout << "\nThank you for using Fitness Tracker!\n";
+            break;
+
+        default:
+            cout << "\nInvalid choice! Please try again.\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
